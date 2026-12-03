@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b5794">
+  <title>Settings · Nico Unblocked Games</title>
+  <link rel="stylesheet" href="themes.css">
+  <script src="preferences.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+    * { box-sizing: border-box; }
+    body { min-width: 320px; min-height: 100vh; margin: 0; font-family: 'Space Grotesk', sans-serif; }
+    .settings-page { width: min(1050px, 100%); min-height: 100vh; margin: auto; padding: 0 38px 40px; }
+    .settings-header { height: 74px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .settings-brand { color: var(--paper); font-weight: 700; font-size: 14px; text-decoration: none; }
+    .settings-brand small { display: block; margin-top: 4px; color: var(--muted); font: 9px 'DM Mono', monospace; letter-spacing: 1.2px; }
+    .settings-nav { display: flex; gap: 9px; }
+    .settings-nav a { padding: 8px 11px; border: 1px solid var(--line); border-radius: 4px; background: var(--theme-control); color: var(--paper); font: 10px 'DM Mono', monospace; text-decoration: none; }
+    .settings-hero { padding: 43px 0 25px; }
+    .settings-eyebrow { margin-bottom: 9px; color: var(--lime); font: 10px 'DM Mono', monospace; letter-spacing: 1.5px; }
+    h1 { margin: 0; font-size: clamp(32px, 5vw, 48px); line-height: 1.05; }
+    .settings-intro { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
+    @media (max-width: 580px) { .settings-page { padding: 0 15px 28px; } .settings-header { height: 62px; } .settings-hero { padding-top: 32px; } }
+  </style>
+</head>
+<body>
+  <main class="settings-page">
+    <header class="settings-header">
+      <a class="settings-brand" href="index.html">NICO<small>UNBLOCKED GAMES</small></a>
+      <nav class="settings-nav" aria-label="Main navigation">
+        <a href="index.html">GAMES ↗</a>
+        <a href="apps.html">APPS ↗</a>
+      </nav>
+    </header>
+    <section class="settings-hero">
+      <div class="settings-eyebrow">MAKE IT YOURS</div>
+      <h1>Settings</h1>
+      <p class="settings-intro">Choose your preferred language and the look of your arcade.</p>
+    </section>
+    <div class="settings-panel">
+      <section class="settings-section" aria-labelledby="language-heading">
+        <h2 id="language-heading">Language</h2>
+        <p>Your language preference is saved on this device. Site text currently remains in English.</p>
+        <div class="settings-field">
+          <label for="language-select">Preferred language</label>
+          <select class="settings-select" id="language-select">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="pt">Português</option>
+            <option value="ja">日本語</option>
+            <option value="zh">中文</option>
+          </select>
+        </div>
+        <div class="settings-status" id="language-status" role="status" aria-live="polite"></div>
+      </section>
+      <section class="settings-section" aria-labelledby="theme-heading">
+        <h2 id="theme-heading">Theme</h2>
+        <p>Pick a color palette for the games and apps pages. Your choice is saved on this device.</p>
+        <div class="theme-grid" id="theme-grid">
+          <button class="theme-option" type="button" data-theme-option="sky" aria-pressed="false"><span class="theme-swatches"><i style="background:#247bb4"></i><i style="background:#f7fbff"></i><i style="background:#67b83d"></i></span><span class="theme-name">Sky</span></button>
+          <button class="theme-option" type="button" data-theme-option="midnight" aria-pressed="false"><span class="theme-swatches"><i style="background:#080d1a"></i><i style="background:#141d31"></i><i style="background:#82aaff"></i></span><span class="theme-name">Midnight</span></button>
+          <button class="theme-option" type="button" data-theme-option="forest" aria-pressed="false"><span class="theme-swatches"><i style="background:#10231b"></i><i style="background:#1b2c24"></i><i style="background:#a8e07b"></i></span><span class="theme-name">Forest</span></button>
+          <button class="theme-option" type="button" data-theme-option="sunset" aria-pressed="false"><span class="theme-swatches"><i style="background:#351a2c"></i><i style="background:#743849"></i><i style="background:#ffc36f"></i></span><span class="theme-name">Sunset</span></button>
+          <button class="theme-option" type="button" data-theme-option="lavender" aria-pressed="false"><span class="theme-swatches"><i style="background:#332951"></i><i style="background:#f5f0ff"></i><i style="background:#8662cf"></i></span><span class="theme-name">Lavender</span></button>
+          <button class="theme-option" type="button" data-theme-option="rose" aria-pressed="false"><span class="theme-swatches"><i style="background:#54283f"></i><i style="background:#fff7fa"></i><i style="background:#d65f91"></i></span><span class="theme-name">Rose</span></button>
+          <button class="theme-option" type="button" data-theme-option="ocean" aria-pressed="false"><span class="theme-swatches"><i style="background:#06232b"></i><i style="background:#10313a"></i><i style="background:#69e0ce"></i></span><span class="theme-name">Ocean</span></button>
+          <button class="theme-option" type="button" data-theme-option="contrast" aria-pressed="false"><span class="theme-swatches"><i style="background:#000"></i><i style="background:#111"></i><i style="background:#ff0"></i></span><span class="theme-name">High contrast</span></button>
+        </div>
+        <div class="settings-status" id="theme-status" role="status" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+  <script>
+    const languageSelect = document.getElementById('language-select');
+    const languageStatus = document.getElementById('language-status');
+    const themeStatus = document.getElementById('theme-status');
+    const themeOptions = [...document.querySelectorAll('[data-theme-option]')];
+
+    languageSelect.value = document.documentElement.lang;
+    languageSelect.addEventListener('change', () => {
+      window.sitePreferences.setLanguage(languageSelect.value);
+      languageStatus.textContent = 'Language preference saved.';
+    });
+
+    function updateThemeSelection(theme) {
+      themeOptions.forEach(option => option.setAttribute('aria-pressed', String(option.dataset.themeOption === theme)));
+    }
+    updateThemeSelection(document.documentElement.dataset.theme);
+    document.getElementById('theme-grid').addEventListener('click', event => {
+      const option = event.target.closest('[data-theme-option]');
+      if (!option) return;
+      window.sitePreferences.setTheme(option.dataset.themeOption);
+      updateThemeSelection(option.dataset.themeOption);
+      themeStatus.textContent = `${option.querySelector('.theme-name').textContent} theme applied and saved.`;
+    });
+  </script>
+</body>
+</html>
