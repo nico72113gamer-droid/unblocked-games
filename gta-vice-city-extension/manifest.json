@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "GTA: Vice City Unblocked - SchoolBros",
+  "version": "1.0.0",
+  "description": "Play GTA: Vice City unblocked online in your web browser. Instant play, cheat codes helper, controls guide & standalone mode.",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "GTA: Vice City Launcher",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
