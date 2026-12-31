@@ -450,11 +450,11 @@
 
   <div class="modal" id="dino-disclaimer" role="dialog" aria-modal="true" aria-labelledby="dino-disclaimer-title" aria-describedby="dino-disclaimer-message">
     <section class="game-window disclaimer-window">
-      <h2 id="dino-disclaimer-title">Browser compatibility</h2>
-      <p id="dino-disclaimer-message">This game will only work on the Google Chrome browser. If you're on a Chromebook, you're good, but if you are using Firefox, Microsoft Edge, or any other browser, it will not work.</p>
+      <h2 id="dino-disclaimer-title">Before you launch</h2>
+      <p id="dino-disclaimer-message"></p>
       <div class="disclaimer-actions">
         <button class="small-button" id="cancel-dino-launch">Cancel</button>
-        <button class="small-button confirm-launch" id="confirm-dino-launch">Yes, launch anyways</button>
+        <button class="small-button confirm-launch" id="confirm-dino-launch">Continue to game</button>
       </div>
     </section>
   </div>
@@ -468,6 +468,7 @@
       { id: 'gta-vice-city', name: 'Grand Theft Auto: Vice City', category: 'Arcade', mode: 'OPEN GAME', rating: '4.9', description: 'Action · Explore Vice City', href: './GTA_Vice_City.html', image: './gta-vice-city.jpg' },
       { id: 'grand-theft-auto', name: 'Grand Theft Auto', category: 'Arcade', mode: 'OPEN GAME', rating: '4.9', description: 'Action · Explore the city', href: './clgta.html', image: './maxresdefault1231312222222.jpg' },
       { id: 'chromo-dino', name: 'Chromo Dino Game', category: 'Arcade', mode: 'OPEN GAME', rating: '4.8', description: 'Endless runner · A colorful Chrome classic', href: './dino.html', image: './og-image.png', requiresConfirmation: true },
+      { id: 'club-penguin-wished', name: 'Club Penguin Wished', category: 'Casual', mode: 'OPEN GAME', rating: '4.9', description: 'Virtual world · Explore and hang out', href: './clubpenguinwished_site(1)/play.html', image: './clubpenqienwishedbanner.png', requiresConfirmation: true },
         { id: 'angry-birds', name: 'Angry Birds', category: 'Arcade', mode: 'OPEN GAME', rating: '4.8', description: 'Slingshot · Knock them down', href: './angry-birds/index.html', image: './Angry-Birds-Licensing-2026.jpg' },
       { id: 'subway-surfers', name: 'Subway Surfers', category: 'Arcade', mode: 'OPEN GAME', rating: '4.8', description: 'Endless runner · Dash through the city', href: './clsubwaysurfersbeijing.html', image: './subwaysurfers.webp' },
       { id: '1v1lol', name: '1v1 lol', category: 'Arcade', mode: 'OPEN GAME', rating: '4.8', description: 'Build · Battle · Be the last one standing', href: './1v1lolfile.html', image: './header.jpg' },
@@ -579,6 +580,16 @@
       if (!game) return;
       if (game.href) {
         if (game.requiresConfirmation) {
+          state.pendingGameId = game.id;
+          const title = document.getElementById('dino-disclaimer-title');
+          const message = document.getElementById('dino-disclaimer-message');
+          if (game.id === 'club-penguin-wished') {
+            title.textContent = 'Club Penguin Wished account notice';
+            message.textContent = 'If you use a school email to create a Club Penguin Wished account, it will not work. You will need to use an email address that your school does not use.';
+          } else {
+            title.textContent = 'Browser compatibility';
+            message.textContent = 'This game will only work on the Google Chrome browser. If you\'re on a Chromebook, you\'re good, but if you are using Firefox, Microsoft Edge, or any other browser, it will not work.';
+          }
           dinoDisclaimer.classList.add('open');
           document.getElementById('cancel-dino-launch').focus();
           return;
@@ -711,8 +722,10 @@
     document.getElementById('restart-game').addEventListener('click',()=>{if(state.activeGame)startGame(state.activeGame);});
     document.getElementById('cancel-dino-launch').addEventListener('click',closeDinoDisclaimer);
     document.getElementById('confirm-dino-launch').addEventListener('click',()=>{
+      const game = games.find(item => item.id === state.pendingGameId);
       closeDinoDisclaimer();
-      launchExternalGame(games.find(game => game.id === 'chromo-dino'));
+      state.pendingGameId = null;
+      if (game) launchExternalGame(game);
     });
     modal.addEventListener('click',event=>{if(event.target===modal)closeGame();});
     dinoDisclaimer.addEventListener('click',event=>{if(event.target===dinoDisclaimer)closeDinoDisclaimer();});
